@@ -241,57 +241,12 @@
   @keyframes spinLeft { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
   @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
 
-  .apps-section, .auth-box {
+  .apps-section {
     background: rgba(14, 22, 40, 0.85);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 22px;
     padding: 16px;
   }
-
-  .auth-box {
-    border-color: rgba(0, 242, 254, 0.35);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .auth-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    padding: 10px 12px;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .auth-creds {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    direction: ltr;
-    text-align: left;
-    font-family: monospace;
-    font-size: 13px;
-    color: #00f2fe;
-    margin-top: 2px;
-  }
-
-  .copy-btn {
-    background: linear-gradient(135deg, var(--accent-orange), #ff9500);
-    color: #fff;
-    border: none;
-    border-radius: 9px;
-    padding: 7px 11px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(255, 107, 0, 0.35);
-  }
-
-  .copy-btn:active { transform: scale(0.95); }
 
   .section-title {
     font-size: 15px;
@@ -535,39 +490,6 @@
     </div>
   </div>
 
-  <!-- Auth Credentials Box -->
-  <div class="auth-box">
-    <div class="section-title" style="margin-bottom: 2px;">
-      <span>🔑 یوزرنیم و پسورد (برای OpenVPN Connect)</span>
-    </div>
-    <div class="auth-row">
-      <div>
-        <strong style="color:#ff9500; font-size:13px;">سرورهای TCP</strong>
-        <div class="auth-creds">
-          <span>User: puhU8rNQXH</span>
-          <span>Pass: bkazCmwgrP</span>
-        </div>
-      </div>
-      <div style="display:flex; gap:6px;">
-        <button class="copy-btn" onclick="copyText('puhU8rNQXH', 'یوزرنیم TCP')">کپی یوزر</button>
-        <button class="copy-btn" onclick="copyText('bkazCmwgrP', 'پسورد TCP')">کپی پسورد</button>
-      </div>
-    </div>
-    <div class="auth-row">
-      <div>
-        <strong style="color:#00f2fe; font-size:13px;">سرورهای UDP</strong>
-        <div class="auth-creds">
-          <span>User: a2QMA3k7mb</span>
-          <span>Pass: Jz4ib87FEj</span>
-        </div>
-      </div>
-      <div style="display:flex; gap:6px;">
-        <button class="copy-btn" onclick="copyText('a2QMA3k7mb', 'یوزرنیم UDP')">کپی یوزر</button>
-        <button class="copy-btn" onclick="copyText('Jz4ib87FEj', 'پسورد UDP')">کپی پسورد</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Apps Section -->
   <div class="apps-section">
     <div class="section-title">
@@ -612,4 +534,154 @@
     <div class="channel-info">
       <div class="tg-badge">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
-          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+      </div>
+      <div>
+        <span class="channel-title">دریافت کانفیگ‌های بیشتر</span>
+        <span class="channel-id">@vpnclientpro3</span>
+      </div>
+    </div>
+    <span class="join-pill">تلگرام</span>
+  </a>
+</div>
+
+<div id="toast" class="toast">انجام شد!</div>
+
+<script>
+  const API_URL = 'https://api.github.com/repos/rvhtregethub-wq/VPNCLIENTPRO3-OPENVPN/contents/configs';
+  let allConfigs = [];
+  let activeFilter = 'ALL';
+  let searchQuery = '';
+
+  const configListEl = document.getElementById('configList');
+  const searchInput = document.getElementById('searchInput');
+  const toastEl = document.getElementById('toast');
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+
+  async function downloadFile(url, filename, btn) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Network error');
+      const text = await res.text();
+      const blob = new Blob([text], { type: 'application/x-openvpn-profile;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+      btn.classList.add('downloaded');
+      btn.innerHTML = '<span>✓</span><span>دانلود شد</span>';
+      showToast('دانلود شد: ' + filename);
+    } catch (e) {
+      window.open(url, '_blank');
+    }
+  }
+
+  function renderConfigs() {
+    const q = searchQuery.trim().toLowerCase();
+    configListEl.innerHTML = '';
+
+    const filtered = allConfigs.filter(cfg => {
+      const matchProto = activeFilter === 'ALL' || cfg.proto === activeFilter;
+      const matchSearch = !q || cfg.name.toLowerCase().includes(q) || cfg.proto.toLowerCase().includes(q);
+      return matchProto && matchSearch;
+    });
+
+    if (filtered.length === 0) {
+      configListEl.innerHTML = '<div class="status-msg">کانفیگی با این فیلتر پیدا نشد.</div>';
+      return;
+    }
+
+    filtered.forEach((cfg, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'config-item-wrap';
+      wrap.style.animationDelay = `-${(idx % 8) * 0.3}s`;
+
+      const protoClass = cfg.proto === 'TCP' ? 'proto-tcp' : 'proto-udp';
+      wrap.innerHTML = `
+        <div class="config-item-inner">
+          <div class="cfg-left">
+            <div class="cfg-meta">
+              <span class="cfg-filename" title="${cfg.name}">${cfg.name}</span>
+              <div class="cfg-sub">
+                <span class="proto-badge ${protoClass}">${cfg.proto}</span>
+                <span style="font-size:11px; color:#94a3b8;">فایل آماده .ovpn</span>
+              </div>
+            </div>
+          </div>
+          <button class="dl-btn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>دانلود</span>
+          </button>
+        </div>
+      `;
+
+      const btn = wrap.querySelector('.dl-btn');
+      btn.addEventListener('click', () => downloadFile(cfg.url, cfg.name, btn));
+      configListEl.appendChild(wrap);
+    });
+  }
+
+  async function loadConfigs() {
+    try {
+      const res = await fetch(API_URL);
+      if (!res.ok) throw new Error('API Error');
+      const data = await res.json();
+      allConfigs = data
+        .filter(item => item.type === 'file' && item.name.toLowerCase().endsWith('.ovpn'))
+        .map(item => {
+          const upper = item.name.toUpperCase();
+          const proto = upper.includes('TCP') ? 'TCP' : 'UDP';
+          return {
+            name: item.name,
+            proto,
+            url: item.download_url
+          };
+        });
+
+      const tcpCount = allConfigs.filter(c => c.proto === 'TCP').length;
+      const udpCount = allConfigs.filter(c => c.proto === 'UDP').length;
+
+      document.getElementById('total-count').textContent = allConfigs.length;
+      document.getElementById('tab-all').textContent = `همه (${allConfigs.length})`;
+      document.getElementById('tab-udp').textContent = `UDP (${udpCount})`;
+      document.getElementById('tab-tcp').textContent = `TCP (${tcpCount})`;
+
+      renderConfigs();
+    } catch (err) {
+      configListEl.innerHTML = '<div class="status-msg">خطا در دریافت لیست کانفیگ‌ها از گیت‌هاب. لحظاتی دیگر رفرش کنید.</div>';
+    }
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      renderConfigs();
+    });
+  });
+
+  searchInput.addEventListener('input', e => {
+    searchQuery = e.target.value;
+    renderConfigs();
+  });
+
+  loadConfigs();
+</script>
+</body>
+</html>
